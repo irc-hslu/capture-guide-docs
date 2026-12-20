@@ -2,6 +2,11 @@
 
 How to find your captures on the iPhone, get them onto your computer and train one into a 3D Gaussian Splatting model with the free Spirula Studio app.
 
+| Your computer | Route |
+|---|---|
+| Mac with Apple Silicon | [default route](#default-through-capture-to-colmap): convert with Capture to COLMAP, then train |
+| Windows or Linux | [quick route](#the-quick-route-straight-from-the-phones-folder): train straight from the phone's folder |
+
 ## Your captures
 
 Tap the picture at the bottom left of the camera screen. Your captures appear as cards, newest first.
@@ -131,7 +136,7 @@ Every capture is saved on the phone while you record, with nothing to switch on.
     - `capture.json` holds the place where you started. With "Save location in photos" on, every photo also records where it was taken, so a shared capture shows the path you walked.
     - `overlay-metrics.jsonl` is a working file you can ignore. Captures from older versions of the app also have a `thumb.jpg`, which you can ignore too.
     - There is one folder per segment: `segment-0`, `segment-1` and so on. A segment is one continuous stretch of capture in one coordinate system ([Capturing a scene](capturing.md#when-tracking-is-lost) explains when a new one starts).
-    - While you capture, the photos are written straight away, but the list in `transforms.json` is updated after every tenth keyframe and when a segment ends. Stopping updates it too. If the app closes in between, the newest photos stay in `images/` but are missing from the list.
+    - While you capture, the photos are written straight away. The list in `transforms.json` is updated at most every 15 seconds while new photos come in, when a segment ends, when you leave the app and when you tap Stop. If the app ends unexpectedly in between, the newest photos stay in `images/` but are missing from the list.
     - Sometimes a new segment starts just before Stop. It leaves an empty `segment-N` folder behind that you can skip.
 
 ### Segment folders
@@ -147,7 +152,7 @@ Every capture is saved on the phone while you record, with nothing to switch on.
     - Frames you excluded are left out of `transforms.json`. Once you exclude a frame, `transforms.unfiltered.json` keeps the full list.
     - `depth/` exists in every segment and stays empty without LiDAR.
     - `splat.ply` (the model is made of many splats) is written after you tap Stop or when a new segment starts. It is there only for captures with Live splat on "This iPhone".
-    - `overlap_audit.json` and `wire/` are working files of the app that you can ignore.
+    - `overlap_audit.json`, `wire/` and, if present, `dense/` are working files of the app that you can ignore.
 
 ## Getting captures off the phone
 
@@ -156,7 +161,7 @@ Tap the share button at the top right of an open capture. It packs the capture i
 <figure class="callouts" markdown>
 ![Share sheet with the capture's zip file, apps, Copy and Save to Files](img/exporting-share-sheet.jpg)
 
-1. [**Zip file**](#getting-captures-off-the-phone): the capture, without the working copies in `wire/`.
+1. [**Zip file**](#getting-captures-off-the-phone): the capture, without the working files in `wire/` and `dense/`.
    { data-anchor="zip-file" data-side="l" }
 2. [**Apps**](#getting-captures-off-the-phone): send the zip to another app or device.
    { data-anchor="share-apps" data-side="l" }
@@ -285,7 +290,7 @@ If the status line says "Not placed on the map: <reason>.", the export itself is
 ??? note "Details"
     - The conversion refines the camera positions the phone recorded.
     - A long capture can give a `seed.ply` with more than a million points. You don't need to do anything about it: Spirula Studio's source code shows that it then starts from a random subset as large as its splat limit (one million by default), and in a test on one capture a cloud thinned to 300,000 points trained nearly as well as the full one.
-    - At the default depth supervision weight of 0 the depth images are ignored. In our tests they placed surfaces at the measured distance and removed see-through spots in an indoor capture; in an outdoor capture they did not change how the trained scene looked from new viewpoints.
+    - At the default depth supervision weight of 0 the depth images are ignored. In our tests (October 2026, one indoor and one outdoor capture) they placed surfaces at the measured distance and removed see-through spots indoors; outdoors they did not change how the trained scene looked from new viewpoints.
 
 ### The quick route: straight from the phone's folder
 

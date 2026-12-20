@@ -4,6 +4,8 @@ What the on-screen guidance tells you while you capture, and what to do about ea
 
 The phone keeps its own map of the surfaces it has seen and how well your photos cover them. With Live splat on "This iPhone", it also trains a rough 3D model as you walk. The first dots and hatching show up a little while after you tap Record, once there is something to judge. With Live splat set to "Off", everything below still works except the grey hatching and the 3D model.
 
+The guidance is a rule of thumb: it points you to spots your photos cover poorly. Whether it gives better 3D models than capturing without it is still being studied.
+
 ## Overlays in the room
 
 <figure class="callouts" markdown>
@@ -43,7 +45,7 @@ The phone keeps its own map of the surfaces it has seen and how well your photos
    { data-anchor="rail-frustums" data-side="r" }
 6. [**Manual capture**](capturing.md#keyframes-by-hand): take keyframes yourself.
    { data-anchor="rail-manual" data-side="r" }
-7. [**Stop**](#progress-ring): ends the capture; its ring shows coverage.
+7. [**Stop**](#progress-ring): ends the capture; its ring and number show coverage.
    { data-anchor="stop" data-side="r" }
 8. [**Minimap**](#minimap): the area around you, seen from above.
    { data-anchor="minimap" data-side="l" }
@@ -55,9 +57,9 @@ The phone keeps its own map of the surfaces it has seen and how well your photos
 The app picks one weak area at a time. Go to the yellow camera and face the outlined area; close to the camera, a ring appears at the area itself. Once you are in position, a keyframe is taken (or you tap the shutter) and the next target follows.
 
 <figure class="callouts" markdown>
-![Camera view with a white arrowhead at the left edge pointing to a yellow camera off screen](img/guidance-arrow.jpg)
+![Camera view with a yellow arrowhead at the left edge pointing to a yellow camera off screen](img/guidance-arrow.jpg)
 
-1. [**Edge arrow**](#next-view-target): a white arrowhead pointing to the off-screen yellow camera.
+1. [**Edge arrow**](#next-view-target): a yellow arrowhead pointing to the off-screen yellow camera.
    { data-anchor="edge-arrow" data-side="l" }
 
 </figure>
@@ -70,22 +72,24 @@ The app picks one weak area at a time. Go to the yellow camera and face the outl
         - Other photos you take cover the area first.
         - You do not approach for about 20 s. The app drops the target and may offer another.
         - Another area becomes clearly more important.
-    - No target shows during the first 20 s of a segment.
+    - No target shows during the first 20 s of a segment; the guidance line shows a [starting tip](#the-guidance-line) instead.
+    - Close to the yellow camera the edge arrow gives way to the arrow in the guidance line. Both mean "turn this way", and only one shows at a time.
     - Targets need the "Next-view targets" button on (it is on by default) and a running capture. They pause in the splat view.
 
 ### The guidance line
 
 The line under the status pill, and under any banners, shows one of these:
 
+- "Walk slowly along the walls, phone at chest height" (Scene "Indoor") or "Walk slowly along the facade, keep it in view" (Scene "Outdoor"): a starting tip for the first 20 s of each segment, also with "Next-view targets" off. The Live splat chip shows "Outdoor" when Scene is set to Outdoor.
 - "Stand at the yellow camera and point it at the outlined area": still far from it.
 - "Point at the outlined area": at the camera, facing elsewhere.
 - "Turn toward the outlined area": the same, arrow shows which way.
 - "Good — hold steady": in position; the target turns green.
 - "Captured": target done; stays a second.
 - "Keep scanning — the next view appears shortly": weak areas left, no target yet.
-- "Room covered", in green: no weak area left.
+- "No more suggestions": the app has no weak area left that it can point you to.
 
-When "Room covered" shows, you can stop, or carry on if you want a denser capture.
+"No more suggestions" does not mean the scene is complete. You can stop, or carry on with the [quality dots](#quality-dots) and the [map](#minimap) if you want a denser capture.
 
 ## Guidance sounds and taps
 
@@ -133,11 +137,11 @@ The colour of each pyramid tells you how well that keyframe is tied to the other
     - The colour is the share of a keyframe's view that another keyframe also sees: "needs work" at 0 %, "good" at the overlap your [Matcher](getting-started.md#other-settings) sets (60 % by default).
     - A white pyramid means the app cannot judge that keyframe yet.
     - A new segment clears them, because the old coordinate system is gone.
-    - They are on by default.
+    - They are off by default; turn them on with the "Keyframe frustums" button on the side rail.
 
 ## The side rail
 
-The buttons on the right edge are named in the [Controls](#controls) figure. A white disc behind a button means on; a plain white symbol means off.
+The buttons on the right edge are named in the [Controls](#controls) figure. A white disc behind a button means on; a plain white symbol means off. When you tap one, its name and new state show next to the rail for a moment, for example "Hatch off".
 
 ??? note "Details"
     - The Splat view button appears once the phone has built part of the 3D model, with Live splat on "This iPhone".
@@ -163,13 +167,16 @@ In the splat view the other layers are hidden. Where the model has nothing yet, 
 
 ## Progress ring
 
-The filled part of the white ring around Stop is the share of the known surface seen from at least 3 clearly different directions, with at least one photo from close enough. It grows as you fill gaps; the [quality dots](#quality-dots) show which spots still need work. Use it to judge how far along you are. Walk around surfaces and look at them from new sides to fill it.
+The white ring around Stop and the number above it, for example "38 %", show the share of the known surface seen from at least 3 clearly different directions, with at least one photo from close enough. It grows as you fill gaps; the [quality dots](#quality-dots) show which spots still need work. Walk around surfaces and look at them from new sides to raise it.
+
+The number is a measure, not a goal: in a real scene it never reaches 100 %. Corners you cannot reach and surfaces seen from one side keep it lower.
 
 ??? note "Details"
     - The ring appears a little after you start, once the phone has its first coverage figure.
     - "Different directions" and "close enough" mean the same as for the [quality dots](#quality-dots).
     - After a quick walk through the room in one pass, the ring often stays well below half.
-    - It rarely reaches the full circle: corners you cannot reach and surfaces seen from one side keep it below that.
+    - The ring and the number show with "Next-view targets" on or off.
+    - VoiceOver reads the number as the Stop button's value, for example "38 % coverage".
     - When a new segment starts, the ring disappears until the new segment has its own figure.
 
 ## Minimap

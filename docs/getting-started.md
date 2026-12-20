@@ -12,11 +12,17 @@ What you need, how the camera screen is laid out, and your first capture.
 !!! note "Coming soon"
     Capture Guide will be available through TestFlight or the App Store. The links will appear here.
 
-iOS asks for three permissions on first use:
+iOS asks for up to three permissions:
 
-- **Camera**: as soon as the app opens, since it starts on the camera.
-- **Local network**: only used to look for a Mac running the planned companion app.
-- **Location**: the first time you tap Record, to name a capture after the place and show it on a map; recording starts right away, whatever you answer.
+| Permission | When iOS asks | What for |
+|---|---|---|
+| **Camera** | as soon as the app opens | the app starts on the camera |
+| **Location** | the first time you tap Record | to name a capture after the place and show it on a map; recording starts right away, whatever you answer |
+| **Local network** | only when you choose "Mac" under Live splat | to look for a Mac running the planned companion app |
+
+??? note "Details"
+    - Camera access off: tapping Record shows "Camera access is off. Allow it in Settings to record." with an "Open Settings" button.
+    - With Live splat on "This iPhone" (the default) or "Off", the app never asks for local network access.
 
 ## The camera screen
 
@@ -49,7 +55,7 @@ The phone builds the 3D model itself, so you need no other device.
 1. Open Capture Guide and wait while it reads "Preparing splat engine…".
 2. Leave the chip on "Splat: iPhone" and tap **Record**.
 3. Walk slowly with the camera on the scene and follow the guidance ([Capturing a scene](capturing.md), [Reading the guidance](guidance.md)).
-4. Tap **Stop** when "Room covered" appears, or when you have everything you want.
+4. Tap **Stop** when you have everything you want. "No more suggestions" means the app has no further spot to show you; you can stop then, or carry on.
 5. When the button at the bottom changes from "Saving splat…" to "Done", tap it. [Your captures and exporting](exporting.md) shows what you can do with the capture.
 
 <figure class="callouts" markdown>
@@ -63,7 +69,7 @@ The phone builds the 3D model itself, so you need no other device.
    { data-anchor="rail" data-side="r" }
 4. [**Map button**](guidance.md#minimap): shows the map again. Tapping the map hides it.
    { data-anchor="map-button" data-side="l" }
-5. [**Stop**](guidance.md#progress-ring): ends the capture. Its ring fills with coverage.
+5. [**Stop**](guidance.md#progress-ring): ends the capture. Its ring and number show coverage.
    { data-anchor="stop" data-side="l" }
 6. [**Settings**](#settings): some rows are locked while you record.
    { data-anchor="gear" data-side="r" }
@@ -74,7 +80,8 @@ The phone builds the 3D model itself, so you need no other device.
     - While it prepares, the app tunes its engine for your phone; the camera appears once the engine is ready.
     - A white border flashes once each time the app takes a keyframe, a photo it keeps.
     - The pill reads, for example, "Tracking · 0 frames"; the number counts keyframes.
-    - The white ring around Stop appears once the phone has a first coverage figure, and fills as more of the scene is covered.
+    - The white ring around Stop appears once the phone has a first coverage figure, with the share as a number above it, for example "38 %". It fills as more of the scene is covered, but never reaches full.
+    - For the first 20 seconds the guidance line gives a general tip, such as "Walk slowly along the walls, phone at chest height".
     - The capture opens when you tap Stop. After saving, the line above "Done" says what was saved, for example "Saved with splat". "Done" takes you back to the camera.
     - The capture stays on the phone. Open it later from the picture at the bottom left, or find it in the Files app.
 
@@ -103,7 +110,7 @@ Open Settings with the gear or the Live splat chip. Rows that change how the cam
 ### Live splat
 
 - **This iPhone** (default).
-- **Mac**: for the planned Mac companion app, which Capture Guide does not need; pick a Mac found on your network, or type an address.
+- **Mac**: for the planned Mac companion app, which Capture Guide does not need; pick a Mac found on your network, or type an address. The app looks for Macs only while "Mac" is chosen.
 - **Off**: no 3D model and a cooler phone; the guidance still works, without the grey hatching.
 
 ??? note "Details"
@@ -113,14 +120,16 @@ Open Settings with the gear or the Live splat chip. Rows that change how the cam
 ### Other settings
 
 - **Scene**: "Outdoor" is for scenes that reach far away.
-- **Matcher** (under Photos): pick the software that will reconstruct your photos. More overlap means more photos.
+- **Matcher** (under Photos): choose the software that will turn your photos into a 3D model. Not sure? Keep SIFT. More overlap takes more photos.
     - "SIFT (60 %)" is the default and suits Capture to COLMAP, which uses SIFT.
     - "SIFT — more overlap (72 %)" takes more photos, for hard scenes or other photogrammetry software.
     - "ALIKED (35 %)" takes the fewest photos, for software that matches with ALIKED and LightGlue.
     - "Custom" shows a slider from 25 to 85 %.
-- **Save location in photos** (under Capture, on by default): while you record, the phone notes where each photo was taken. Capture to COLMAP can use this to [place the model on a map](exporting.md#placing-the-model-on-a-map). Switched off, only the place of the whole capture is kept.
+- **Save location in photos** (under Capture, off by default): while you record, the phone notes where each photo was taken. Capture to COLMAP can use this to [place the model on a map](exporting.md#placing-the-model-on-a-map). Switched off, only the place of the whole capture is kept.
 - **Coverage colours** (under Guidance): the colours of the quality dots and the map, "Blue-Orange" by default or "Cividis", which runs from dark blue to yellow.
 
 ??? note "Details"
-    - "Outdoor" trains the model with a sky background and uses larger cells.
+    - "Outdoor" trains the model with a sky background and uses larger cells. The chip then adds "Outdoor" with a sun.
+    - Outdoors with "Save location in photos" off, the camera screen shows "Location off: exports can't be placed on a map" before you record.
+    - Earlier versions of the app had "Save location in photos" on by default. If you never changed the switch, it is now off; turn it on to keep recording your path.
     - With "Save location in photos" on, your photos and a shared capture contain the path you walked. Switch it off before sharing captures you want to keep private.
