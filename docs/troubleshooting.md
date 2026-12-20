@@ -12,17 +12,16 @@ The camera screen shows problems as dark banners near the top. The symbol tells 
 | yellow crossed-out location arrow | location is off |
 | red octagon | an error |
 
-## Tracking is lost
+## Tracking is lost ("Walk back to where you were")
 
 A banner appears under the status pill. The phone lost track of where it is, usually after fast movement or in a scene with little to see, such as a blank wall.
 
 - Walk back to where you were and hold the camera on something with detail. If the phone recognises the place, capture carries on in the same segment.
 - To carry on from here instead, tap "Start new segment here". Capture continues in a new segment with fresh guidance.
 - Or do nothing: the app starts a new segment by itself when the banner's countdown ends.
+- A new segment becomes a separate 3D model; it is not joined to the earlier part.
 
 [Capturing a scene](capturing.md#when-tracking-is-lost) explains segments.
-
-A new segment becomes a separate 3D model; it is not joined to the earlier part.
 
 ??? note "Details"
     - The banner reads "Walk back to where you were" and "Otherwise a new segment starts in N s." with a "Start new segment here" button, or "Tracking restarting. A new segment starts when tracking returns."
@@ -51,7 +50,7 @@ Walls bend because the camera positions have probably drifted (slid away from th
 
 The frame count in the status pill stays where it is while you walk. Frames are too blurry, or you are standing still.
 
-- Walk and turn more slowly. When you move too fast for a sharp photo, a yellow tortoise pill "Slow down" replaces the guidance line, with two quick taps. It goes away once a sharp photo is taken. After a fast turn the app may take a slightly softer photo, so the photos stay connected.
+- Walk and turn more slowly. A yellow "Slow down" pill tells you when you are too fast ([Walking pace](capturing.md#walking-pace-and-distance)).
 - Add light.
 - Check the hand button on the side rail. With manual capture on, the app takes keyframes only when you tap the shutter.
 
@@ -78,7 +77,8 @@ The frame count in the status pill stays where it is while you walk. Frames are 
 A banner with an orange thermometer reads "Phone is hot". The dots and targets may lag behind what you have just captured. With Live splat on "This iPhone", the phone trains the 3D model while it also tracks, films and draws the guidance.
 
 - With Live splat on "This iPhone", tap "Pause training" in the banner. The capture goes on; the 3D model waits.
-- Tap "Resume training" once the phone has cooled down. While training is paused, the banner reads "Training paused".
+- While the phone is still hot, the banner keeps "Phone is hot", now with a "Resume training" button.
+- Once the phone has cooled down, the banner reads "Training paused" until you tap "Resume training".
 - Let the phone cool down in the shade, out of its case, before you go on.
 - Turn the dots off with the "Quality dots" button on the side rail. This saves drawing work.
 - For the next capture, set Live splat to "Off" in Settings ([what that changes](#what-does-live-splat-off-do)).
@@ -118,6 +118,20 @@ The capture ends as if you had tapped Stop, and the line above Done starts with 
 A red banner starts with "Camera stopped:".
 
 - Tap "Restart camera" in the banner.
+- No "Restart camera" button means the capture has stopped: see [The capture stopped by itself](#the-capture-stopped-by-itself).
+
+## "Location off: exports can't be placed on a map"
+
+A banner with a yellow crossed-out location arrow shows before you record, with Scene set to "Outdoor". The capture works; only placing the model on a map needs the location.
+
+- To record your path, open Settings with the gear, then under Capture turn on "Save location in photos" ([what it saves](getting-started.md#other-settings)).
+- Or ignore the banner.
+
+## I left the app during a capture
+
+Switching apps, locking the phone or a call pauses the capture; the photos taken so far stay saved. [Leaving the app during a capture](capturing.md#leaving-the-app-during-a-capture) explains what happens when you come back.
+
+- Tap Stop before you leave for longer, so the capture is complete.
 
 ## "Server and app versions do not match"
 
@@ -134,13 +148,13 @@ A save fails after Stop, a red banner reports an export error, or photos you exp
 
 - Free up space on the phone and capture again.
 - Look in Files under On My iPhone, then "Capture Guide", not iCloud Drive.
-- Always tap Stop before you leave the app. Wait until the button reads "Done" if you want the `splat.ply` too.
-- Photos missing from `transforms.json` are still in `images/`. [Your captures and exporting](exporting.md#where-your-captures-are-stored) explains the folder layout.
+- Tap Stop before you leave the app for longer, so the capture is complete. Wait until the button reads "Done" if you want the `splat.ply` too.
+- Photos missing from the photo list are still in the `images` folder. [Your captures and exporting](exporting.md#where-your-captures-are-stored) explains the folder layout.
 
 ??? note "Details"
     - After Stop, the line above Done may read "Save failed · waiting for the splat", "Save failed · no splat", "Splat saved · photos failed" or "Splat on the Mac · photos failed".
     - During the capture, a red banner may read "Cannot create export folder segment-N: …", "Export write failed: …" or "Export flush failed: …".
-    - If the app ends unexpectedly before you tap Stop, the newest photos can be missing from `transforms.json`. Leaving the app normally saves the list first ([Leaving the app during a capture](capturing.md#leaving-the-app-during-a-capture)).
+    - If the app ends unexpectedly before you tap Stop, the newest photos can be missing from the photo list (`transforms.json`). Leaving the app normally saves the list first.
     - "Saved · no splat" on its own means the photos are saved but the 3D model could not be written. The capture is still complete for export.
 
 ## FAQ

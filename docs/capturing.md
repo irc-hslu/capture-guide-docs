@@ -29,7 +29,13 @@ A 3D reconstruction needs every part of the scene in several photos taken from d
 
 ## Walking pace and distance
 
-Walk slowly and keep the phone steady. Turning fast smears the image, worse in a dim room, and smeared frames are skipped: the count in the pill stops rising until you slow down. If you move too fast for a sharp photo while the app wants one, a yellow tortoise pill "Slow down" replaces the guidance line, with two quick taps. It goes away once a sharp photo is taken. After a fast turn the app may take a slightly softer photo, so the photos stay connected. The app does not enforce a distance to the surfaces; the guidance and the keyframe flashes show whether the phone is picking up your view.
+Walk slowly and keep the phone steady.
+
+- Turning fast smears the image, worse in a dim room.
+- Smeared frames are skipped: the count in the pill stops rising until you slow down.
+- If you move too fast for a sharp photo while the app wants one, a yellow tortoise pill "Slow down" replaces the guidance line, with two quick taps. It goes away once a sharp photo is taken.
+- After a fast turn the app may take a slightly softer photo, so the photos stay connected.
+- The app does not enforce a distance to the surfaces; the guidance and the keyframe flashes show whether the phone is picking up your view.
 
 ??? note "Details"
     - A dim room makes the smear worse because the camera exposes longer.
@@ -90,7 +96,7 @@ To get going again, walk back to where you were: if the phone recognises the pla
 A new segment is a separate part of the capture with its own 3D model. It is not joined to the earlier segments, so going back is usually better.
 
 ??? note "Details"
-    - A segment is one continuous capture in one coordinate system. The phone starts a new one when it has lost the old coordinate system. Tap "Start new segment here" during the countdown when you do not want to go back.
+    - A segment is one stretch of capture in which the phone keeps one consistent idea of where everything is. The phone starts a new one when it has lost that idea and cannot get it back. Tap "Start new segment here" during the countdown when you do not want to go back.
     - The banner with an orange arrows symbol reads "Walk back to where you were" and "Otherwise a new segment starts in N s.", with the button "Start new segment here" and the note "A new segment is a separate part with its own model; it is not joined to this one." After 15 seconds without finding the place, capture continues in a new segment.
     - While tracking restarts, the banner reads "Tracking restarting. A new segment starts when tracking returns.", and a second banner with a yellow tortoise reads "Move the phone slowly around to start tracking."
     - You [train each segment separately](exporting.md#choosing-a-segment).
@@ -100,11 +106,15 @@ A new segment is a separate part of the capture with its own 3D model. It is not
 
 ## An indoor room
 
-Walk the room and follow the guidance. When it reports "No more suggestions", it has no further target; the room may still have weak spots, which the quality dots show. With LiDAR, grey diagonal hatching marks surfaces the phone sees that the reconstruction does not cover yet, and disappears once you have captured them. Without LiDAR, or with Live splat set to "Off", there is no hatching: use the coloured quality dots (how well each part is covered) and the map instead.
+Walk the room and follow the guidance.
+
+- "No more suggestions" means the app has no further target. The room may still have weak spots, which the quality dots show.
+- With LiDAR, grey diagonal hatching marks surfaces the phone sees that the reconstruction does not cover yet. It disappears once you have captured them.
+- Without LiDAR, or with Live splat set to "Off", there is no hatching: use the coloured quality dots (how well each part is covered) and the map instead.
 
 ## An outdoor walk
 
-Set "Scene" to "Outdoor" in Settings before you tap Record; it can't be changed during a capture. The engine then trains with a sky background and uses larger cells. Moving people and traffic cause the smears described [above](#what-reconstructs-poorly).
+Set "Scene" to "Outdoor" in Settings before you tap Record; it can't be changed during a capture. With Live splat on "This iPhone", the phone's 3D model then gets a sky behind the scene and is checked in 20 cm blocks instead of 10 cm. Moving people and traffic cause the smears described [above](#what-reconstructs-poorly).
 
 ??? note "Details"
     Beyond the range of LiDAR, and on phones without it, the phone estimates depth from the image alone, so distant surfaces still get guidance.

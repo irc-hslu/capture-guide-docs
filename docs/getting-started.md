@@ -120,16 +120,20 @@ Open Settings with the gear or the Live splat chip. Rows that change how the cam
 ### Other settings
 
 - **Scene**: "Outdoor" is for scenes that reach far away.
-- **Matcher** (under Photos): choose the software that will turn your photos into a 3D model. Not sure? Keep SIFT. More overlap takes more photos.
-    - "SIFT (60 %)" is the default and suits Capture to COLMAP, which uses SIFT.
-    - "SIFT — more overlap (72 %)" takes more photos, for hard scenes or other photogrammetry software.
-    - "ALIKED (35 %)" takes the fewest photos, for software that matches with ALIKED and LightGlue.
-    - "Custom" shows a slider from 25 to 85 %.
+- **Matcher** (under Photos): choose the software that will turn your photos into a 3D model. Not sure? Keep the default, "SIFT (60 %)", which suits Capture to COLMAP. More overlap takes more photos ([the entries](#matcher-entries)).
 - **Save location in photos** (under Capture, off by default): while you record, the phone notes where each photo was taken. Capture to COLMAP can use this to [place the model on a map](exporting.md#placing-the-model-on-a-map). Switched off, only the place of the whole capture is kept.
 - **Coverage colours** (under Guidance): the colours of the quality dots and the map, "Blue-Orange" by default or "Cividis", which runs from dark blue to yellow.
 
 ??? note "Details"
-    - "Outdoor" trains the model with a sky background and uses larger cells. The chip then adds "Outdoor" with a sun.
+    - With Live splat on "This iPhone", "Outdoor" gives the phone's 3D model a sky behind the scene and checks the model in 20 cm blocks instead of 10 cm. The chip then adds "Outdoor" with a sun.
     - Outdoors with "Save location in photos" off, the camera screen shows "Location off: exports can't be placed on a map" before you record.
-    - Earlier versions of the app had "Save location in photos" on by default. If you never changed the switch, it is now off; turn it on to keep recording your path.
     - With "Save location in photos" on, your photos and a shared capture contain the path you walked. Switch it off before sharing captures you want to keep private.
+
+#### Matcher entries
+
+SIFT and ALIKED are two methods 3D software uses to find the same spot in different photos. The percentage is how much a new photo shares with the last one.
+
+- "SIFT (60 %)": the default; suits Capture to COLMAP, which uses SIFT.
+- "SIFT — more overlap (72 %)": more photos, for hard scenes or other 3D software.
+- "ALIKED (35 %)": the fewest photos, for software that matches with ALIKED and LightGlue.
+- "Custom": a slider from 25 to 85 %.

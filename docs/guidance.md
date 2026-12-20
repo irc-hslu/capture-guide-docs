@@ -80,7 +80,7 @@ The app picks one weak area at a time. Go to the yellow camera and face the outl
 
 The line under the status pill, and under any banners, shows one of these:
 
-- "Walk slowly along the walls, phone at chest height" (Scene "Indoor") or "Walk slowly along the facade, keep it in view" (Scene "Outdoor"): a starting tip for the first 20 s of each segment, also with "Next-view targets" off. The Live splat chip shows "Outdoor" when Scene is set to Outdoor.
+- "Walk slowly along the walls, phone at chest height" (Scene "Indoor") or "Walk slowly along the facade, keep it in view" (Scene "Outdoor"): a starting tip for the first 20 s of each segment, also with "Next-view targets" off.
 - "Stand at the yellow camera and point it at the outlined area": still far from it.
 - "Point at the outlined area": at the camera, facing elsewhere.
 - "Turn toward the outlined area": the same, arrow shows which way.
@@ -102,7 +102,13 @@ A click tells you that you reached the yellow camera, and a tone that its area i
 
 ## Quality dots
 
-The dots lie on the surfaces the phone knows. Each dot is a small flat disc lying on its surface, so nearer dots hide the ones behind them. Beyond about 9 m they fade, and past 18 m they stay faint: the area is mapped, just far away. With the default colours, "Blue-Orange", light blue is well covered, the colour darkens as coverage gets worse, and orange needs work. Walk towards the weak dots and look at them from a new side; moving sideways helps more than turning on the spot, as [Capturing a scene](capturing.md#angles) explains. Walk around a surface rather than along it to fill corners and edges.
+The dots lie on the surfaces the phone knows.
+
+- Each dot is a small flat disc lying on its surface, so nearer dots hide the ones behind them.
+- Beyond about 9 m they fade, and past 18 m they stay faint: the area is mapped, just far away.
+- With the default colours, "Blue-Orange", light blue is well covered, the colour darkens as coverage gets worse, and orange needs work.
+- Walk towards the weak dots and look at them from a new side. Moving sideways helps more than turning on the spot, as [Capturing a scene](capturing.md#angles) explains.
+- Walk around a surface rather than along it to fill corners and edges.
 
 ??? note "Details"
     - A spot gets full marks once the phone has seen it from 3 clearly different directions and from close enough at least once. Fewer directions, or only distant photos, leave the dot towards orange.
@@ -136,7 +142,7 @@ The colour of each pyramid tells you how well that keyframe is tied to the other
 ??? note "Details"
     - The colour is the share of a keyframe's view that another keyframe also sees: "needs work" at 0 %, "good" at the overlap your [Matcher](getting-started.md#other-settings) sets (60 % by default).
     - A white pyramid means the app cannot judge that keyframe yet.
-    - A new segment clears them, because the old coordinate system is gone.
+    - A new segment clears them, because the phone no longer knows where the old keyframes are.
     - They are off by default; turn them on with the "Keyframe frustums" button on the side rail.
 
 ## The side rail
@@ -181,10 +187,16 @@ The number is a measure, not a goal: in a real scene it never reaches 100 %. Cor
 
 ## Minimap
 
-The round map looks down on the area around you: your view direction points up, and the white triangle in the middle is you. Its squares are coloured like the dots, so it shows weak spots even behind you, and a yellow dot marks the next-view target. Small white wedges mark where you took keyframes and which way the camera looked, so you see which sides you have already photographed. Use it to pick where to walk; the target and dots show the details. Tap the map to hide it; a round map button takes its place and brings it back.
+The round map looks down on the area around you. Use it to pick where to walk; the target and dots show the details.
+
+- Your view direction points up, and the white triangle in the middle is you.
+- Its squares are coloured like the dots, so it shows weak spots even behind you.
+- A yellow dot marks the next-view target.
+- Small white wedges mark where you took keyframes and which way the camera looked, so you see which sides you have already photographed.
+- Tap the map to hide it; a round map button takes its place and brings it back.
 
 ??? note "Details"
     - The map covers 5 m around you. Each small square is a patch of known surface, with the legend "good" and "needs work" under the map.
     - The yellow dot has a short arrow towards the area to point at. If the yellow camera is more than 5 m away, the dot sits on the rim.
     - A keyframe taken looking almost straight up or down shows as a small white dot instead of a wedge.
-    - A new segment clears the wedges, because the old coordinate system is gone.
+    - A new segment clears the wedges, because the phone no longer knows where the old keyframes are.

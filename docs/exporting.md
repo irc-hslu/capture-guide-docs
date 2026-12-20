@@ -135,7 +135,7 @@ Every capture is saved on the phone while you record, with nothing to switch on.
     - A folder name looks like `2026-10-07T12-30-00Z`.
     - `capture.json` holds the place where you started. With "Save location in photos" on, every photo also records where it was taken, so a shared capture shows the path you walked.
     - `overlay-metrics.jsonl` is a working file you can ignore. Captures from older versions of the app also have a `thumb.jpg`, which you can ignore too.
-    - There is one folder per segment: `segment-0`, `segment-1` and so on. A segment is one continuous stretch of capture in one coordinate system ([Capturing a scene](capturing.md#when-tracking-is-lost) explains when a new one starts).
+    - There is one folder per segment: `segment-0`, `segment-1` and so on. A segment is one stretch of capture in which the phone keeps one consistent idea of where everything is ([Capturing a scene](capturing.md#when-tracking-is-lost) explains when a new one starts).
     - While you capture, the photos are written straight away. The list in `transforms.json` is updated at most every 15 seconds while new photos come in, when a segment ends, when you leave the app and when you tap Stop. If the app ends unexpectedly in between, the newest photos stay in `images/` but are missing from the list.
     - Sometimes a new segment starts just before Stop. It leaves an empty `segment-N` folder behind that you can skip.
 
@@ -182,7 +182,7 @@ Copy the whole capture folder, or at least the segment folders you want; a segme
 
 ## Choosing a segment
 
-Each segment has its own coordinate system, so you train each one separately; they cannot be joined into one model. In general, start with the segment that has the most photos.
+The phone's idea of where everything is starts fresh in each segment, so you train each one separately; they cannot be joined into one model. In general, start with the segment that has the most photos.
 
 ## Turning a segment into a COLMAP model
 
