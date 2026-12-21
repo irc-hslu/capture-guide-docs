@@ -562,6 +562,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#placing-the-model-on-a-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Placing the model on a map
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -890,6 +901,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#placing-the-model-on-a-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Placing the model on a map
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -964,6 +986,24 @@
 
 <h1 id="your-captures-and-exporting">Your captures and exporting</h1>
 <p>How to find your captures on the iPhone, get them onto your computer and train one into a 3D Gaussian Splatting model with the free Spirula Studio app.</p>
+<table>
+<thead>
+<tr>
+<th>Your computer</th>
+<th>Route</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mac with Apple Silicon</td>
+<td><a href="#default-through-capture-to-colmap">default route</a>: convert with Capture to COLMAP, then train</td>
+</tr>
+<tr>
+<td>Windows or Linux</td>
+<td><a href="#the-quick-route-straight-from-the-phones-folder">quick route</a>: train straight from the phone's folder</td>
+</tr>
+</tbody>
+</table>
 <h2 id="your-captures">Your captures</h2>
 <p>Tap the picture at the bottom left of the camera screen. Your captures appear as cards, newest first.</p>
 <figure class="callouts">
@@ -971,6 +1011,7 @@
 <ol>
 <li data-anchor="library-close" data-side="l"><a href="#your-captures"><strong>Close</strong></a>: back to the camera.</li>
 <li data-anchor="library-select" data-side="r"><a href="#your-captures"><strong>Select</strong></a>: pick captures to delete.</li>
+<li data-anchor="library-map" data-side="r"><a href="#your-captures"><strong>Map</strong></a>: where you captured, with your walked paths.</li>
 <li data-anchor="card-collage" data-at="center" data-side="l"><a href="#looking-at-a-capture"><strong>Photos</strong></a>: four photos from the capture. Tap to open it.</li>
 <li data-anchor="card-name" data-side="l"><a href="#your-captures"><strong>Name</strong></a>: place and time, or date and time.</li>
 <li data-anchor="card-date" data-side="r"><a href="#your-captures"><strong>Date and place</strong></a>: when and where you captured.</li>
@@ -979,6 +1020,7 @@
 </figure>
 <ul>
 <li><strong>Rename</strong>: open the capture and tap its name at the top.</li>
+<li><strong>Map</strong>: tap "Map" to see your captures on a map. Tap a photo to see its path and name, tap it again to open the capture. Captures appear only when location was allowed. Captures close together show as one photo with a number: tap it to zoom in, or to see a list when they were taken at the same spot. You can also tap the card at the bottom to open a capture.</li>
 <li><strong>Delete</strong>: tap "Select", tap the captures, then "Delete" at the bottom, and confirm. This cannot be undone.</li>
 </ul>
 <details class="note">
@@ -1064,9 +1106,10 @@
 <summary>Details</summary>
 <ul>
 <li>A folder name looks like <code>2026-10-07T12-30-00Z</code>.</li>
+<li><code>capture.json</code> holds the place where you started. With "Save location in photos" on, every photo also records where it was taken, so a shared capture shows the path you walked.</li>
 <li><code>overlay-metrics.jsonl</code> is a working file you can ignore. Captures from older versions of the app also have a <code>thumb.jpg</code>, which you can ignore too.</li>
-<li>There is one folder per segment: <code>segment-0</code>, <code>segment-1</code> and so on. A segment is one continuous stretch of capture in one coordinate system (<a href="../capturing/#when-tracking-is-lost">Capturing a scene</a> explains when a new one starts).</li>
-<li>While you capture, the photos are written straight away, but the list in <code>transforms.json</code> is updated after every tenth keyframe and when a segment ends. Stopping updates it too. If the app closes in between, the newest photos stay in <code>images/</code> but are missing from the list.</li>
+<li>There is one folder per segment: <code>segment-0</code>, <code>segment-1</code> and so on. A segment is one stretch of capture in which the phone keeps one consistent idea of where everything is (<a href="../capturing/#when-tracking-is-lost">Capturing a scene</a> explains when a new one starts).</li>
+<li>While you capture, the photos are written straight away. The list in <code>transforms.json</code> is updated at most every 15 seconds while new photos come in, when a segment ends, when you leave the app and when you tap Stop. If the app ends unexpectedly in between, the newest photos stay in <code>images/</code> but are missing from the list.</li>
 <li>Sometimes a new segment starts just before Stop. It leaves an empty <code>segment-N</code> folder behind that you can skip.</li>
 </ul>
 </details>
@@ -1085,7 +1128,7 @@
 <li>Frames you excluded are left out of <code>transforms.json</code>. Once you exclude a frame, <code>transforms.unfiltered.json</code> keeps the full list.</li>
 <li><code>depth/</code> exists in every segment and stays empty without LiDAR.</li>
 <li><code>splat.ply</code> (the model is made of many splats) is written after you tap Stop or when a new segment starts. It is there only for captures with Live splat on "This iPhone".</li>
-<li><code>overlap_audit.json</code> and <code>wire/</code> are working files of the app that you can ignore.</li>
+<li><code>overlap_audit.json</code>, <code>wire/</code> and, if present, <code>dense/</code> are working files of the app that you can ignore.</li>
 </ul>
 </details>
 <h2 id="getting-captures-off-the-phone">Getting captures off the phone</h2>
@@ -1093,7 +1136,7 @@
 <figure class="callouts">
 <p><img alt="Share sheet with the capture's zip file, apps, Copy and Save to Files" src="../img/exporting-share-sheet.jpg" /></p>
 <ol>
-<li data-anchor="zip-file" data-side="l"><a href="#getting-captures-off-the-phone"><strong>Zip file</strong></a>: the capture, without the working copies in <code>wire/</code>.</li>
+<li data-anchor="zip-file" data-side="l"><a href="#getting-captures-off-the-phone"><strong>Zip file</strong></a>: the capture, without the working files in <code>wire/</code> and <code>dense/</code>.</li>
 <li data-anchor="share-apps" data-side="l"><a href="#getting-captures-off-the-phone"><strong>Apps</strong></a>: send the zip to another app or device.</li>
 <li data-anchor="save-to-files" data-side="r"><a href="#getting-captures-off-the-phone"><strong>Save to Files</strong></a>: keeps the zip in the Files app.</li>
 </ol>
@@ -1109,7 +1152,7 @@
 <p>The Capture Guide folder is shared with the Files app. Press and hold a capture folder there to copy it to iCloud Drive or another location. With the phone connected to a Mac by cable, the folder also shows in Finder under the phone's file sharing.</p>
 <p>Copy the whole capture folder, or at least the segment folders you want; a segment folder has to stay in one piece, because the photos and <code>transforms.json</code> belong together.</p>
 <h2 id="choosing-a-segment">Choosing a segment</h2>
-<p>Each segment has its own coordinate system, so you train each one separately; they cannot be joined into one model. In general, start with the segment that has the most photos.</p>
+<p>The phone's idea of where everything is starts fresh in each segment, so you train each one separately; they cannot be joined into one model. In general, start with the segment that has the most photos.</p>
 <h2 id="turning-a-segment-into-a-colmap-model">Turning a segment into a COLMAP model</h2>
 <p>Many 3DGS trainers, Spirula Studio among them, read a COLMAP model: the photos and the camera positions in a standard layout. The Capture to COLMAP app converts a segment folder into one. This is the default route; <a href="#the-quick-route-straight-from-the-phones-folder">the quick route</a> skips it.</p>
 <h3 id="install">Install</h3>
@@ -1165,13 +1208,34 @@
 <li><code>sparse/0/</code>: the COLMAP model.</li>
 <li><code>seed.ply</code>: the starting points for training.</li>
 <li><code>depths/</code>: the phone's depth sensor readings for each photo.</li>
+<li><code>geo.json</code>: where on Earth the model stands, or why it could not be placed. See <a href="#placing-the-model-on-a-map">Placing the model on a map</a>.</li>
 <li><code>work/</code>: the app's working files, which the trainer does not need.</li>
 </ul>
 <details class="note">
 <summary>Details</summary>
 <ul>
+<li>Every export writes <code>geo.json</code>. Without location data it says "not placed" and why.</li>
 <li><code>seed.ply</code> is absent when Starting points is None or nothing could be built.</li>
 <li><code>depths/</code> is absent when Depth images is None or the capture has no depth sensor data.</li>
+</ul>
+</details>
+<h3 id="placing-the-model-on-a-map">Placing the model on a map</h3>
+<p>If "Save location in photos" was on while you captured outdoors, the status line ends with "Placed on the map (±3 m, heading ±5°)." (your numbers will differ) and the output folder holds <code>geo.json</code>. It tells a map tool where the model stands.</p>
+<ul>
+<li><strong>Origin</strong>: latitude, longitude and, when the phone knew it, the height of the model's centre point (0, 0, 0). This height is the GPS height above the WGS-84 ellipsoid, not above sea level. In Switzerland it is about 50 m more than the height above sea level. In your map tool, enter it as ellipsoidal height, or subtract the local geoid height first.</li>
+<li><strong>Directions</strong>: the export is already turned to east, north, up. It is in metres, with x pointing east, y north and z up, around the origin.</li>
+<li><strong>Heading</strong>: the direction of the phone tracker's forward axis when tracking started, as a compass direction (clockwise from north). You don't need it to place the model.</li>
+</ul>
+<p>To place the splat in a map tool, don't rotate it: the model is already turned so that x points east, y north and z up. Put its centre (0, 0, 0) at the latitude and longitude, and at the height if the file has one (as ellipsoidal height).</p>
+<p>If the status line says "Not placed on the map: <reason>.", the export itself is fine. The reason says what was missing: too few location fixes, a walk too short for the GPS accuracy, a GPS track that does not fit the walked path, a heading that is too uncertain, or a model that is not level with the phone's tracking. A capture without any location data shows no note.</p>
+<details class="note">
+<summary>Details</summary>
+<ul>
+<li>Expect a few metres and a few degrees on a long outdoor walk. Indoors the phone gets no usable GPS, so a capture there cannot be placed.</li>
+<li>GPS height is less exact than position. When the phone had no valid height, the origin has no height.</li>
+<li>While "Save location in photos" is on, the photos and shared captures contain the path you walked.</li>
+<li><code>geo.json</code> also holds the accuracy numbers and <code>tracker_to_enu</code>, a 4×4 matrix (row by row) that turns the phone's coordinates into east, north, up. You only need it if you train straight from a segment folder (the quick route), because its camera positions are still in the phone's own frame. The Capture to COLMAP model is already in east, north, up.</li>
+<li>On the phone, each segment folder then also has <code>gps.jsonl</code>, a log of every location fix, and the photos carry their location, as in the Info panel of Files or Preview. Phone photos with "Precise Location" off in iOS get coarse fixes, which are too inaccurate to place a model.</li>
 </ul>
 </details>
 <h2 id="training">Training</h2>
@@ -1193,7 +1257,7 @@
 <ul>
 <li>The conversion refines the camera positions the phone recorded.</li>
 <li>A long capture can give a <code>seed.ply</code> with more than a million points. You don't need to do anything about it: Spirula Studio's source code shows that it then starts from a random subset as large as its splat limit (one million by default), and in a test on one capture a cloud thinned to 300,000 points trained nearly as well as the full one.</li>
-<li>At the default depth supervision weight of 0 the depth images are ignored. In our tests they placed surfaces at the measured distance and removed see-through spots in an indoor capture; in an outdoor capture they did not change how the trained scene looked from new viewpoints.</li>
+<li>At the default depth supervision weight of 0 the depth images are ignored. In our tests (October 2026, one indoor and one outdoor capture) they placed surfaces at the measured distance and removed see-through spots indoors; outdoors they did not change how the trained scene looked from new viewpoints.</li>
 </ul>
 </details>
 <h3 id="the-quick-route-straight-from-the-phones-folder">The quick route: straight from the phone's folder</h3>

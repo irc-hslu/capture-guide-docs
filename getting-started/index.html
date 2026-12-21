@@ -387,6 +387,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Other settings">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#matcher-entries" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Matcher entries
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
       </ul>
@@ -648,6 +665,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Other settings">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#matcher-entries" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Matcher entries
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
       </ul>
@@ -684,12 +718,40 @@
 <p class="admonition-title">Coming soon</p>
 <p>Capture Guide will be available through TestFlight or the App Store. The links will appear here.</p>
 </div>
-<p>iOS asks for three permissions on first use:</p>
+<p>iOS asks for up to three permissions:</p>
+<table>
+<thead>
+<tr>
+<th>Permission</th>
+<th>When iOS asks</th>
+<th>What for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Camera</strong></td>
+<td>as soon as the app opens</td>
+<td>the app starts on the camera</td>
+</tr>
+<tr>
+<td><strong>Location</strong></td>
+<td>the first time you tap Record</td>
+<td>to name a capture after the place and show it on a map; recording starts right away, whatever you answer</td>
+</tr>
+<tr>
+<td><strong>Local network</strong></td>
+<td>only when you choose "Mac" under Live splat</td>
+<td>to look for a Mac running the planned companion app</td>
+</tr>
+</tbody>
+</table>
+<details class="note">
+<summary>Details</summary>
 <ul>
-<li><strong>Camera</strong>: as soon as the app opens, since it starts on the camera.</li>
-<li><strong>Local network</strong>: only used to look for a Mac running the planned companion app.</li>
-<li><strong>Location</strong>: the first time you tap Record, to name a capture after the place and show it on a map; recording starts right away, whatever you answer.</li>
+<li>Camera access off: tapping Record shows "Camera access is off. Allow it in Settings to record." with an "Open Settings" button.</li>
+<li>With Live splat on "This iPhone" (the default) or "Off", the app never asks for local network access.</li>
 </ul>
+</details>
 <h2 id="the-camera-screen">The camera screen</h2>
 <p>Capture Guide opens on the camera, and nothing is saved until you tap Record. Like the Camera app, the controls stay dark even in Light Mode.</p>
 <figure class="callouts">
@@ -715,7 +777,7 @@
 <li>Open Capture Guide and wait while it reads "Preparing splat engine…".</li>
 <li>Leave the chip on "Splat: iPhone" and tap <strong>Record</strong>.</li>
 <li>Walk slowly with the camera on the scene and follow the guidance (<a href="../capturing/">Capturing a scene</a>, <a href="../guidance/">Reading the guidance</a>).</li>
-<li>Tap <strong>Stop</strong> when "Room covered" appears, or when you have everything you want.</li>
+<li>Tap <strong>Stop</strong> when you have everything you want. "No more suggestions" means the app has no further spot to show you; you can stop then, or carry on.</li>
 <li>When the button at the bottom changes from "Saving splat…" to "Done", tap it. <a href="../exporting/">Your captures and exporting</a> shows what you can do with the capture.</li>
 </ol>
 <figure class="callouts">
@@ -725,7 +787,7 @@
 <li data-anchor="guidance-line" data-side="r"><a href="../guidance/#the-guidance-line"><strong>Guidance line</strong></a>: what to do next.</li>
 <li data-anchor="rail" data-side="r"><a href="../guidance/#the-side-rail"><strong>Side rail</strong></a>: guidance layers on and off.</li>
 <li data-anchor="map-button" data-side="l"><a href="../guidance/#minimap"><strong>Map button</strong></a>: shows the map again. Tapping the map hides it.</li>
-<li data-anchor="stop" data-side="l"><a href="../guidance/#progress-ring"><strong>Stop</strong></a>: ends the capture. Its ring fills with coverage.</li>
+<li data-anchor="stop" data-side="l"><a href="../guidance/#progress-ring"><strong>Stop</strong></a>: ends the capture. Its ring and number show coverage.</li>
 <li data-anchor="gear" data-side="r"><a href="#settings"><strong>Settings</strong></a>: some rows are locked while you record.</li>
 </ol>
 </figure>
@@ -735,7 +797,8 @@
 <li>While it prepares, the app tunes its engine for your phone; the camera appears once the engine is ready.</li>
 <li>A white border flashes once each time the app takes a keyframe, a photo it keeps.</li>
 <li>The pill reads, for example, "Tracking · 0 frames"; the number counts keyframes.</li>
-<li>The white ring around Stop appears once the phone has a first coverage figure, and fills as more of the scene is covered.</li>
+<li>The white ring around Stop appears once the phone has a first coverage figure, with the share as a number above it, for example "38 %". It fills as more of the scene is covered, but never reaches full.</li>
+<li>For the first 20 seconds the guidance line gives a general tip, such as "Walk slowly along the walls, phone at chest height".</li>
 <li>The capture opens when you tap Stop. After saving, the line above "Done" says what was saved, for example "Saved with splat". "Done" takes you back to the camera.</li>
 <li>The capture stays on the phone. Open it later from the picture at the bottom left, or find it in the Files app.</li>
 </ul>
@@ -756,7 +819,7 @@
 <h3 id="live-splat">Live splat</h3>
 <ul>
 <li><strong>This iPhone</strong> (default).</li>
-<li><strong>Mac</strong>: for the planned Mac companion app, which Capture Guide does not need; pick a Mac found on your network, or type an address.</li>
+<li><strong>Mac</strong>: for the planned Mac companion app, which Capture Guide does not need; pick a Mac found on your network, or type an address. The app looks for Macs only while "Mac" is chosen.</li>
 <li><strong>Off</strong>: no 3D model and a cooler phone; the guidance still works, without the grey hatching.</li>
 </ul>
 <details class="note">
@@ -769,19 +832,26 @@
 <h3 id="other-settings">Other settings</h3>
 <ul>
 <li><strong>Scene</strong>: "Outdoor" is for scenes that reach far away.</li>
-<li><strong>Matcher</strong> (under Photos): pick the software that will reconstruct your photos. More overlap means more photos.<ul>
-<li>"SIFT (60 %)" is the default and suits Capture to COLMAP, which uses SIFT.</li>
-<li>"SIFT — more overlap (72 %)" takes more photos, for hard scenes or other photogrammetry software.</li>
-<li>"ALIKED (35 %)" takes the fewest photos, for software that matches with ALIKED and LightGlue.</li>
-<li>"Custom" shows a slider from 25 to 85 %.</li>
-</ul>
-</li>
+<li><strong>Matcher</strong> (under Photos): choose the software that will turn your photos into a 3D model. Not sure? Keep the default, "SIFT (60 %)", which suits Capture to COLMAP. More overlap takes more photos (<a href="#matcher-entries">the entries</a>).</li>
+<li><strong>Save location in photos</strong> (under Capture, off by default): while you record, the phone notes where each photo was taken. Capture to COLMAP can use this to <a href="../exporting/#placing-the-model-on-a-map">place the model on a map</a>. Switched off, only the place of the whole capture is kept.</li>
 <li><strong>Coverage colours</strong> (under Guidance): the colours of the quality dots and the map, "Blue-Orange" by default or "Cividis", which runs from dark blue to yellow.</li>
 </ul>
 <details class="note">
 <summary>Details</summary>
-<p>"Outdoor" trains the model with a sky background and uses larger cells.</p>
+<ul>
+<li>With Live splat on "This iPhone", "Outdoor" gives the phone's 3D model a sky behind the scene and checks the model in 20 cm blocks instead of 10 cm. The chip then adds "Outdoor" with a sun.</li>
+<li>Outdoors with "Save location in photos" off, the camera screen shows "Location off: exports can't be placed on a map" before you record.</li>
+<li>With "Save location in photos" on, your photos and a shared capture contain the path you walked. Switch it off before sharing captures you want to keep private.</li>
+</ul>
 </details>
+<h4 id="matcher-entries">Matcher entries</h4>
+<p>SIFT and ALIKED are two methods 3D software uses to find the same spot in different photos. The percentage is how much a new photo shares with the last one.</p>
+<ul>
+<li>"SIFT (60 %)": the default; suits Capture to COLMAP, which uses SIFT.</li>
+<li>"SIFT — more overlap (72 %)": more photos, for hard scenes or other 3D software.</li>
+<li>"ALIKED (35 %)": the fewest photos, for software that matches with ALIKED and LightGlue.</li>
+<li>"Custom": a slider from 25 to 85 %.</li>
+</ul>
 
 
 

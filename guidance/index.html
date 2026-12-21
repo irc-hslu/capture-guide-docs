@@ -785,6 +785,7 @@
 <h1 id="reading-the-guidance">Reading the guidance</h1>
 <p>What the on-screen guidance tells you while you capture, and what to do about each part.</p>
 <p>The phone keeps its own map of the surfaces it has seen and how well your photos cover them. With Live splat on "This iPhone", it also trains a rough 3D model as you walk. The first dots and hatching show up a little while after you tap Record, once there is something to judge. With Live splat set to "Off", everything below still works except the grey hatching and the 3D model.</p>
+<p>The guidance is a rule of thumb: it points you to spots your photos cover poorly. Whether it gives better 3D models than capturing without it is still being studied.</p>
 <h2 id="overlays-in-the-room">Overlays in the room</h2>
 <figure class="callouts">
 <p><img alt="Camera view with the guidance line, the yellow camera, its floor ring, the outlined area, quality dots and grey hatching" src="../img/guidance-overlays.jpg" /></p>
@@ -808,16 +809,16 @@
 <li data-anchor="rail-targets" data-side="r"><a href="#next-view-target"><strong>Next-view targets</strong></a>: the yellow camera and its area on or off.</li>
 <li data-anchor="rail-frustums" data-side="r"><a href="#keyframe-frustums"><strong>Keyframe frustums</strong></a>: the keyframe pyramids on or off.</li>
 <li data-anchor="rail-manual" data-side="r"><a href="../capturing/#keyframes-by-hand"><strong>Manual capture</strong></a>: take keyframes yourself.</li>
-<li data-anchor="stop" data-side="r"><a href="#progress-ring"><strong>Stop</strong></a>: ends the capture; its ring shows coverage.</li>
+<li data-anchor="stop" data-side="r"><a href="#progress-ring"><strong>Stop</strong></a>: ends the capture; its ring and number show coverage.</li>
 <li data-anchor="minimap" data-side="l"><a href="#minimap"><strong>Minimap</strong></a>: the area around you, seen from above.</li>
 </ol>
 </figure>
 <h2 id="next-view-target">Next-view target</h2>
 <p>The app picks one weak area at a time. Go to the yellow camera and face the outlined area; close to the camera, a ring appears at the area itself. Once you are in position, a keyframe is taken (or you tap the shutter) and the next target follows.</p>
 <figure class="callouts">
-<p><img alt="Camera view with a white arrowhead at the left edge pointing to a yellow camera off screen" src="../img/guidance-arrow.jpg" /></p>
+<p><img alt="Camera view with a yellow arrowhead at the left edge pointing to a yellow camera off screen" src="../img/guidance-arrow.jpg" /></p>
 <ol>
-<li data-anchor="edge-arrow" data-side="l"><a href="#next-view-target"><strong>Edge arrow</strong></a>: a white arrowhead pointing to the off-screen yellow camera.</li>
+<li data-anchor="edge-arrow" data-side="l"><a href="#next-view-target"><strong>Edge arrow</strong></a>: a yellow arrowhead pointing to the off-screen yellow camera.</li>
 </ol>
 </figure>
 <details class="note">
@@ -832,22 +833,24 @@
 <li>Another area becomes clearly more important.</li>
 </ul>
 </li>
-<li>No target shows during the first 20 s of a segment.</li>
+<li>No target shows during the first 20 s of a segment; the guidance line shows a <a href="#the-guidance-line">starting tip</a> instead.</li>
+<li>Close to the yellow camera the edge arrow gives way to the arrow in the guidance line. Both mean "turn this way", and only one shows at a time.</li>
 <li>Targets need the "Next-view targets" button on (it is on by default) and a running capture. They pause in the splat view.</li>
 </ul>
 </details>
 <h3 id="the-guidance-line">The guidance line</h3>
 <p>The line under the status pill, and under any banners, shows one of these:</p>
 <ul>
+<li>"Walk slowly along the walls, phone at chest height" (Scene "Indoor") or "Walk slowly along the facade, keep it in view" (Scene "Outdoor"): a starting tip for the first 20 s of each segment, also with "Next-view targets" off.</li>
 <li>"Stand at the yellow camera and point it at the outlined area": still far from it.</li>
 <li>"Point at the outlined area": at the camera, facing elsewhere.</li>
 <li>"Turn toward the outlined area": the same, arrow shows which way.</li>
 <li>"Good — hold steady": in position; the target turns green.</li>
 <li>"Captured": target done; stays a second.</li>
 <li>"Keep scanning — the next view appears shortly": weak areas left, no target yet.</li>
-<li>"Room covered", in green: no weak area left.</li>
+<li>"No more suggestions": the app has no weak area left that it can point you to.</li>
 </ul>
-<p>When "Room covered" shows, you can stop, or carry on if you want a denser capture.</p>
+<p>"No more suggestions" does not mean the scene is complete. You can stop, or carry on with the <a href="#quality-dots">quality dots</a> and the <a href="#minimap">map</a> if you want a denser capture.</p>
 <h2 id="guidance-sounds-and-taps">Guidance sounds and taps</h2>
 <p>A click tells you that you reached the yellow camera, and a tone that its area is covered; you feel a tap each time as well. "Proximity ticks" are soft taps that come faster as you get nearer to the yellow camera, like a parking sensor. The "Guidance sounds" and "Proximity ticks" switches in Settings, under Guidance, turn them off.</p>
 <details class="note">
@@ -859,7 +862,14 @@
 </ul>
 </details>
 <h2 id="quality-dots">Quality dots</h2>
-<p>The dots lie on the surfaces the phone knows. With the default colours, "Blue-Orange", light blue is well covered, the colour darkens as coverage gets worse, and orange needs work. Walk towards the weak dots and look at them from a new side; moving sideways helps more than turning on the spot, as <a href="../capturing/#angles">Capturing a scene</a> explains. Walk around a surface rather than along it to fill corners and edges.</p>
+<p>The dots lie on the surfaces the phone knows.</p>
+<ul>
+<li>Each dot is a small flat disc lying on its surface, so nearer dots hide the ones behind them.</li>
+<li>Beyond about 9 m they fade, and past 18 m they stay faint: the area is mapped, just far away.</li>
+<li>With the default colours, "Blue-Orange", light blue is well covered, the colour darkens as coverage gets worse, and orange needs work.</li>
+<li>Walk towards the weak dots and look at them from a new side. Moving sideways helps more than turning on the spot, as <a href="../capturing/#angles">Capturing a scene</a> explains.</li>
+<li>Walk around a surface rather than along it to fill corners and edges.</li>
+</ul>
 <details class="note">
 <summary>Details</summary>
 <ul>
@@ -894,12 +904,12 @@
 <ul>
 <li>The colour is the share of a keyframe's view that another keyframe also sees: "needs work" at 0 %, "good" at the overlap your <a href="../getting-started/#other-settings">Matcher</a> sets (60 % by default).</li>
 <li>A white pyramid means the app cannot judge that keyframe yet.</li>
-<li>A new segment clears them, because the old coordinate system is gone.</li>
-<li>They are on by default.</li>
+<li>A new segment clears them, because the phone no longer knows where the old keyframes are.</li>
+<li>They are off by default; turn them on with the "Keyframe frustums" button on the side rail.</li>
 </ul>
 </details>
 <h2 id="the-side-rail">The side rail</h2>
-<p>The buttons on the right edge are named in the <a href="#controls">Controls</a> figure. A white disc behind a button means on; a plain white symbol means off.</p>
+<p>The buttons on the right edge are named in the <a href="#controls">Controls</a> figure. A white disc behind a button means on; a plain white symbol means off. When you tap one, its name and new state show next to the rail for a moment, for example "Hatch off".</p>
 <details class="note">
 <summary>Details</summary>
 <ul>
@@ -919,24 +929,35 @@
 </ol>
 </figure>
 <h2 id="progress-ring">Progress ring</h2>
-<p>The filled part of the white ring around Stop is the share of the known surface seen from at least 3 clearly different directions, with at least one photo from close enough. It grows as you fill gaps; the <a href="#quality-dots">quality dots</a> show which spots still need work. Use it to judge how far along you are. Walk around surfaces and look at them from new sides to fill it.</p>
+<p>The white ring around Stop and the number above it, for example "38 %", show the share of the known surface seen from at least 3 clearly different directions, with at least one photo from close enough. It grows as you fill gaps; the <a href="#quality-dots">quality dots</a> show which spots still need work. Walk around surfaces and look at them from new sides to raise it.</p>
+<p>The number is a measure, not a goal: in a real scene it never reaches 100 %. Corners you cannot reach and surfaces seen from one side keep it lower.</p>
 <details class="note">
 <summary>Details</summary>
 <ul>
 <li>The ring appears a little after you start, once the phone has its first coverage figure.</li>
 <li>"Different directions" and "close enough" mean the same as for the <a href="#quality-dots">quality dots</a>.</li>
 <li>After a quick walk through the room in one pass, the ring often stays well below half.</li>
-<li>It rarely reaches the full circle: corners you cannot reach and surfaces seen from one side keep it below that.</li>
+<li>The ring and the number show with "Next-view targets" on or off.</li>
+<li>VoiceOver reads the number as the Stop button's value, for example "38 % coverage".</li>
 <li>When a new segment starts, the ring disappears until the new segment has its own figure.</li>
 </ul>
 </details>
 <h2 id="minimap">Minimap</h2>
-<p>The round map looks down on the area around you: your view direction points up, and the white triangle in the middle is you. Its squares are coloured like the dots, so it shows weak spots even behind you, and a yellow dot marks the next-view target. Use it to pick where to walk; the target and dots show the details. Tap the map to hide it; a round map button takes its place and brings it back.</p>
+<p>The round map looks down on the area around you. Use it to pick where to walk; the target and dots show the details.</p>
+<ul>
+<li>Your view direction points up, and the white triangle in the middle is you.</li>
+<li>Its squares are coloured like the dots, so it shows weak spots even behind you.</li>
+<li>A yellow dot marks the next-view target.</li>
+<li>Small white wedges mark where you took keyframes and which way the camera looked, so you see which sides you have already photographed.</li>
+<li>Tap the map to hide it; a round map button takes its place and brings it back.</li>
+</ul>
 <details class="note">
 <summary>Details</summary>
 <ul>
 <li>The map covers 5 m around you. Each small square is a patch of known surface, with the legend "good" and "needs work" under the map.</li>
 <li>The yellow dot has a short arrow towards the area to point at. If the yellow camera is more than 5 m away, the dot sits on the rim.</li>
+<li>A keyframe taken looking almost straight up or down shows as a small white dot instead of a wedge.</li>
+<li>A new segment clears the wedges, because the phone no longer knows where the old keyframes are.</li>
 </ul>
 </details>
 
